@@ -115,3 +115,52 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   .month-cell span{font-size:8px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Task editor: restore the full form-control styling for the right-side drawer.
+   The older .task-modal rules do not match the current .task-drawer markup. */
+.task-drawer label {
+  display: block;
+  color: var(--text);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.task-drawer input:not([type="checkbox"]),
+.task-drawer textarea,
+.task-drawer select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: 7px;
+  padding: 11px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+  outline: 0;
+  box-shadow: none;
+}
+
+.task-drawer textarea {
+  min-height: 96px;
+  resize: none;
+}
+
+.task-drawer input:focus,
+.task-drawer textarea:focus,
+.task-drawer select:focus {
+  border-color: var(--accent);
+  box-shadow: var(--focus-ring);
+}
+
+.task-drawer input[type="checkbox"] {
+  accent-color: var(--accent);
+}
+
+.task-drawer .form-two > label {
+  min-width: 0;
+}
