@@ -51,7 +51,7 @@
 .trash-row small{font-size:10px;color:var(--muted);margin-top:4px}
 .trash-actions{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
 @media(max-width:1249px) and (min-width:680px){.week-grid{grid-template-columns:64px repeat(3,minmax(190px,1fr))}.week-calendar-grid .time-cell{min-width:190px}}
-@media(max-width:679px){.week-grid{grid-template-columns:44px minmax(0,1fr)!important}.week-calendar-grid .time-cell{min-width:220px}.task-drawer{width:100%;padding:20px 17px}.trash-row{align-items:flex-start;flex-direction:column}.trash-actions{justify-content:flex-start}.calendar-toolbar{flex-wrap:wrap}.date-label{font-size:12px}}
+@media(max-width:679px){.week-grid.week-calendar-grid{grid-template-columns:44px repeat(7,minmax(220px,1fr))!important;overflow-x:auto;overscroll-behavior-x:contain}.week-calendar-grid .time-cell{min-width:220px}.task-drawer{width:100%;padding:20px 17px}.trash-row{align-items:flex-start;flex-direction:column}.trash-actions{justify-content:flex-start}.calendar-toolbar{flex-wrap:wrap}.date-label{font-size:12px}}
 .toast-success{display:flex;align-items:center;gap:12px;padding:11px 13px;background:#eaf6ef;color:#347a53;border-radius:8px;font-size:11px;margin-bottom:15px}.toast-success span{flex:1}.toast-success button{border:0;background:transparent;color:#286b46;font-weight:700;font-size:11px;cursor:pointer}.toast-success .toast-close{display:grid;place-items:center;padding:2px}
 
 /* Final polish: clearer hierarchy, touch targets and safe-area handling. */
@@ -163,4 +163,32 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 
 .task-drawer .form-two > label {
   min-width: 0;
+}
+
+
+/* Public account access */
+.auth-switch {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 650;
+}
+.auth-switch:hover {
+  text-decoration: underline;
+}
+.login-card input[type="email"] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
 }

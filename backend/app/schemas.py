@@ -1,13 +1,33 @@
 from datetime import datetime
+import re
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Optional
 
+
 class LoginIn(BaseModel):
-    username: str
-    password: str
+    username: str = Field(min_length=3, max_length=32)
+    password: str = Field(min_length=1, max_length=128)
+
+
+class RegisterIn(BaseModel):
+    username: str = Field(min_length=3, max_length=32, pattern=r"^[a-zA-Z0-9_.-]+$")
+    email: str = Field(min_length=5, max_length=254)
+    password: str = Field(min_length=8, max_length=128)
+
+    @field_validator("email")
+    @classmethod
+    def validate_email(cls, value: str) -> str:
+        value = value.strip().lower()
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", value):
+            raise ValueError("Укажи корректный адрес электронной почты")
+        return value
+
+
 class TokenOut(BaseModel):
     access_token: str
     token_type: str = "bearer"
+    username: str
+
 
 class TaskIn(BaseModel):
     title: str = Field(min_length=1, max_length=240)
@@ -20,6 +40,8 @@ class TaskIn(BaseModel):
     is_template: bool = False
     important: bool = False
     estimated_minutes: Optional[int] = None
+
+
 class TaskPatch(BaseModel):
     title: Optional[str] = None
     description: Optional[str] = None
@@ -31,12 +53,15 @@ class TaskPatch(BaseModel):
     is_template: Optional[bool] = None
     important: Optional[bool] = None
     estimated_minutes: Optional[int] = None
+
+
 def _assume_utc_if_naive(value: Optional[datetime]) -> Optional[datetime]:
     """SQLite drops tzinfo; all datetimes in this app are stored as UTC."""
     if value is not None and value.tzinfo is None:
         from datetime import timezone
         return value.replace(tzinfo=timezone.utc)
     return value
+
 
 class TaskOut(BaseModel):
     id: int
@@ -58,10 +83,13 @@ class TaskOut(BaseModel):
     def normalize_utc(cls, value):
         return _assume_utc_if_naive(value)
 
+
 class BlockIn(BaseModel):
     task_id: int
     starts_at: datetime
     ends_at: datetime
+
+
 class BlockOut(BaseModel):
     id: int
     task_id: int
@@ -76,6 +104,7 @@ class BlockOut(BaseModel):
     @classmethod
     def normalize_utc(cls, value):
         return _assume_utc_if_naive(value)
+
 
 class TimerOut(BaseModel):
     id: int
