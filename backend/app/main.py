@@ -301,8 +301,7 @@ def get_schedule(
             ScheduleBlock.starts_at < end,
             ScheduleBlock.ends_at > start,
             ScheduleBlock.task.has(
-                Task.user_id == current_user.id,
-                Task.deleted_at.is_(None),
+                (Task.user_id == current_user.id) & (Task.deleted_at.is_(None)),
             ),
         )
         .order_by(ScheduleBlock.starts_at)
