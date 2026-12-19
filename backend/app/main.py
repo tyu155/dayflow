@@ -15,6 +15,16 @@ from .models import User, Task, ScheduleBlock, TimeEntry
 from .schemas import LoginIn, RegisterIn, TokenOut, TaskIn, TaskPatch, TaskOut, BlockIn, BlockOut, TimerOut
 
 
+# Public registration must never run with the documented placeholder credentials.
+if settings.secret_key in {
+    "change-this-secret-before-deploying",
+    "replace-with-a-long-random-secret",
+}:
+    raise RuntimeError("Set a unique SECRET_KEY before deploying public Dayflow accounts.")
+if settings.admin_password in {"change-me-now", "replace-this-password"}:
+    raise RuntimeError("Set a private ADMIN_PASSWORD before deploying public Dayflow accounts.")
+
+
 # Create new tables, then apply additive migrations for existing single-user databases.
 Base.metadata.create_all(bind=engine)
 with engine.begin() as conn:
