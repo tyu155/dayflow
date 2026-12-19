@@ -14,9 +14,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install backend dependencies
-        run: pip install -r backend/requirements.txt
+        run: pip install -r backend/requirements-dev.txt
       - name: Compile backend
-        run: python -m compileall -q backend/app
+        run: python -m compileall -q backend/app && pytest -q backend/tests
 
   frontend:
     runs-on: ubuntu-latest
