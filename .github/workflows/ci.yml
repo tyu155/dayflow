@@ -16,7 +16,10 @@ jobs:
       - name: Install backend dependencies
         run: pip install -r backend/requirements-dev.txt
       - name: Compile backend
-        run: python -m compileall -q backend/app && pytest -q backend/tests
+        run: python -m compileall -q backend/app
+      - name: Test backend
+        working-directory: backend
+        run: pytest -q tests
 
   frontend:
     runs-on: ubuntu-latest
