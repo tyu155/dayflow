@@ -164,3 +164,31 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
 .task-drawer .form-two > label {
   min-width: 0;
 }
+
+
+/* Public account access */
+.auth-switch {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 650;
+}
+.auth-switch:hover {
+  text-decoration: underline;
+}
+.login-card input[type="email"] {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+  color: var(--text);
+}
