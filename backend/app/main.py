@@ -23,6 +23,7 @@ with engine.begin() as conn:
         conn.execute(text("ALTER TABLE tasks ADD COLUMN deleted_at DATETIME NULL"))
     if "user_id" not in columns:
         conn.execute(text("ALTER TABLE tasks ADD COLUMN user_id INTEGER REFERENCES users(id)"))
+    conn.execute(text("CREATE INDEX IF NOT EXISTS ix_tasks_user_id ON tasks (user_id)"))
 
 # Preserve the existing single-user installation as the first account.
 # Any unowned legacy tasks are assigned to this account exactly once.
