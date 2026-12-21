@@ -3,6 +3,7 @@ import sys
 import sqlite3
 import tempfile
 import uuid
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 # Start from the pre-multi-user SQLite schema to exercise the real upgrade path.
@@ -44,6 +45,8 @@ connection.close()
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from fastapi.testclient import TestClient
+from app.database import SessionLocal
+from app.models import TimeEntry
 from app.main import app
 
 client = TestClient(app)
@@ -114,3 +117,26 @@ def test_legacy_data_is_preserved_and_users_are_isolated():
     assert bob_schedule.json() == []
 
     assert client.get("/api/export", headers=bob_headers).json()["tasks"] == []
+
+
+# SQLite statistics must include completed timer entries as well.
+def test_stats_include_tracked_time_per_user():
+    alice_headers = login("legacy", "legacy-password")
+    task_response = client.post(
+        "/api/tasks", headers=alice_headers,
+        json={"title": "Tracked task", "status": "planned"},
+    )
+    assert task_response.status_code == 200, task_response.text
+    task_id = task_response.json()["id"]
+    started = datetime(2026, 12, 20, 9, 0, tzinfo=timezone.utc)
+    with SessionLocal() as db:
+        db.add(TimeEntry(task_id=task_id, started_at=started, ended_at=started + timedelta(minutes=45)))
+        db.commit()
+    response = client.get("/api/stats", headers=alice_headers)
+    assert response.status_code == 200, response.text
+    assert response.json()["tracked_seconds"] == 2700
+
+    bob_headers = register("stats-bob", "stats-bob@example.test")
+    bob_stats = client.get("/api/stats", headers=bob_headers)
+    assert bob_stats.status_code == 200, bob_stats.text
+    assert bob_stats.json()["tracked_seconds"] == 0
