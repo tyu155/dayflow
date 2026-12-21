@@ -437,13 +437,15 @@ def stats(
         )
         .group_by(Task.category)
     ).all()
-    seconds = 0
-    if not settings.database_url.startswith("sqlite"):
-        seconds = db.scalar(
-            select(func.sum(func.extract("epoch", TimeEntry.ended_at - TimeEntry.started_at)))
-            .join(Task, TimeEntry.task_id == Task.id)
-            .where(TimeEntry.ended_at.is_not(None), Task.user_id == current_user.id)
-        ) or 0
+    entries = db.scalars(
+        select(TimeEntry)
+        .join(Task, TimeEntry.task_id == Task.id)
+        .where(TimeEntry.ended_at.is_not(None), Task.user_id == current_user.id)
+    ).all()
+    seconds = sum(
+        max(0, int((entry.ended_at - entry.started_at).total_seconds()))
+        for entry in entries
+    )
     return {
         "completed_by_category": [
             {"category": row[0], "count": row[1]} for row in rows

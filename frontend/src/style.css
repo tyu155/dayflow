@@ -192,3 +192,43 @@ button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-vis
   background: var(--bg);
   color: var(--text);
 }
+
+
+/* Portfolio polish: compact calendar density and clearer task scheduling. */
+.calendar-toolbar{margin-bottom:10px}
+.week-grid{max-height:min(74vh,860px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.week-calendar-grid{grid-template-columns:52px repeat(7,minmax(116px,1fr))}
+.week-calendar-grid .day-head{height:48px;gap:7px}
+.week-calendar-grid .day-head span{font-size:10px}
+.week-calendar-grid .day-head b{font-size:13px}
+.week-calendar-grid .time-label,.week-calendar-grid .time-cell{height:30px}
+.week-calendar-grid .time-label{font-size:9px;padding-top:5px}
+.week-calendar-grid .time-cell{min-width:116px}
+.week-calendar-grid .calendar-event{padding:4px 6px;border-radius:5px}
+.week-calendar-grid .calendar-event b{font-size:10px;line-height:1.2}
+.week-calendar-grid .calendar-event small{font-size:9px;margin-top:1px}
+.day-calendar-grid{grid-template-columns:52px minmax(0,1fr)!important}
+.day-calendar-grid .day-head{height:50px}
+.day-calendar-grid .day-head span{font-size:11px}
+.day-calendar-grid .day-head b{font-size:15px}
+.day-calendar-grid .time-label,.day-calendar-grid .time-cell{height:36px}
+.day-calendar-grid .time-label{font-size:10px;padding-top:7px}
+.day-calendar-grid .time-cell{min-width:180px}
+.day-calendar-grid .calendar-event{padding:6px 8px;border-radius:6px}
+.day-calendar-grid .calendar-event b{font-size:12px;line-height:1.25}
+.day-calendar-grid .calendar-event small{font-size:10px;margin-top:2px}
+.calendar-hint{margin:8px 0 16px;font-size:10px;line-height:1.45}
+.template-chips{gap:5px}
+.template-chip{padding:6px 9px;font-size:10px}
+.schedule-inline{padding:13px 14px;border:1px solid var(--line);background:var(--soft)}
+.schedule-heading b,.schedule-heading span{display:block}
+.schedule-heading b{font-size:12px}
+.schedule-heading span{font-size:10px;color:var(--muted);margin-top:3px}
+.duration-preview{font-size:11px;color:var(--accent);font-weight:650;margin:2px 0 10px}
+.stats-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stats-heading h2{margin:0}
+.stats-heading .secondary{display:inline-flex;align-items:center;gap:6px}
+.tracked-time{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding:16px 18px;border:1px solid var(--line);border-radius:11px;background:var(--soft)}
+.tracked-time span{font-size:12px;color:var(--muted)}
+.tracked-time b{font:800 19px Manrope;color:var(--accent)}
+@media(max-width:679px){.week-grid{max-height:70vh}.week-grid.week-calendar-grid{grid-template-columns:42px repeat(7,minmax(210px,1fr))!important}.week-calendar-grid .time-label,.week-calendar-grid .time-cell{height:30px}.day-calendar-grid .time-label,.day-calendar-grid .time-cell{height:36px}.calendar-toolbar{margin-bottom:8px}.tracked-time{align-items:flex-start;flex-direction:column}.stats-heading{align-items:flex-start;flex-direction:column}}
